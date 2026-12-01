@@ -12,7 +12,7 @@ import { ScrollableList } from "../ui/ScrollableList";
 import { Tooltip } from "../ui/Tooltip";
 
 import { chevronDownIcon } from "./icons";
-import { CollaboratorControl } from "./controls/CollaboratorControl";
+import { ActionControl } from "./ActionControl";
 
 import "./UserList.scss";
 
@@ -70,7 +70,7 @@ const renderCollaborator = ({
     withName,
     isBeingFollowed,
   };
-  const avatarJSX = <CollaboratorControl data={data} />;
+  const avatarJSX = <ActionControl name="goToCollaborator" data={data} />;
 
   return (
     <ConditionalTooltipWrapper
