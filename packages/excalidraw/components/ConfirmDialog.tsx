@@ -5,7 +5,7 @@ import { t } from "../i18n";
 
 import DialogActionButton from "../ui/DialogActionButton";
 
-import { useEditorContainer, useSetEditorState } from "../headless";
+import { useExcalidrawContainer, useExcalidrawSetAppState } from "./App";
 
 import { Dialog } from "./Dialog";
 import { isLibraryMenuOpenAtom } from "./LibraryMenu";
@@ -30,9 +30,9 @@ const ConfirmDialog = (props: Props) => {
     className = "",
     ...rest
   } = props;
-  const setAppState = useSetEditorState();
+  const setAppState = useExcalidrawSetAppState();
   const setIsLibraryMenuOpen = useSetAtom(isLibraryMenuOpenAtom);
-  const { container } = useEditorContainer();
+  const { container } = useExcalidrawContainer();
 
   return (
     <Dialog

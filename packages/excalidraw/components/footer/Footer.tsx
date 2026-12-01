@@ -1,7 +1,8 @@
 import clsx from "clsx";
 
 import { useTunnels } from "../../context/tunnels";
-import { useEditorPermissions, useExecuteCommand } from "../../headless";
+import { useExecuteCommand } from "../../headless";
+import { useApp } from "../App";
 import { ExitZenModeButton, UndoRedoActions, ZoomActions } from "../Actions";
 import { HelpButton } from "../HelpButton";
 import { Minimap } from "../Minimap/Minimap";
@@ -27,7 +28,7 @@ const Footer = ({
   minimapUIEnabled: boolean;
 }) => {
   const { FooterCenterTunnel, WelcomeScreenHelpHintTunnel } = useTunnels();
-  const { navigationEnabled } = useEditorPermissions();
+  const navigationEnabled = useApp().isNavigationEnabled();
   const toggleShortcuts = useExecuteCommand("toggleShortcuts");
 
   return (

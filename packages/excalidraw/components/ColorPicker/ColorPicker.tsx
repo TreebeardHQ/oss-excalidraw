@@ -19,11 +19,7 @@ import type { ExcalidrawElement, Theme } from "@excalidraw/element/types";
 
 import { useAtom } from "../../editor-jotai";
 import { t } from "../../i18n";
-import {
-  useEditorContainer,
-  useEditorDocument,
-  useStylesPanelMode,
-} from "../../headless";
+import { useApp, useExcalidrawContainer, useStylesPanelMode } from "../App";
 import { ButtonSeparator } from "../../ui/ButtonSeparator";
 import { activeEyeDropperAtom } from "../EyeDropper";
 import { PropertiesPopover } from "../../ui/PropertiesPopover";
@@ -101,8 +97,8 @@ const ColorPickerPopupContent = ({
   /** present only while the top picks are customized */
   onResetTopPicks?: () => void;
 }) => {
-  const { container } = useEditorContainer();
-  const editorDocument = useEditorDocument();
+  const { container } = useExcalidrawContainer();
+  const app = useApp();
   const stylesPanelMode = useStylesPanelMode();
   const isCompactMode = stylesPanelMode !== "full";
   const isMobileMode = stylesPanelMode === "mobile";
@@ -143,7 +139,7 @@ const ColorPickerPopupContent = ({
         // it (stealing it back would clear the menu's focus-driven
         // `data-highlighted` styling and break its keyboard navigation)
         if (
-          target instanceof editorDocument.ownerWindow.HTMLElement &&
+          target instanceof app.ownerWindow.HTMLElement &&
           target.closest(".top-picks-dnd__context-menu")
         ) {
           event.preventDefault();
@@ -152,20 +148,16 @@ const ColorPickerPopupContent = ({
         // refocus due to eye dropper
         if (!isWritableElement(event.target)) {
           if (
-            target instanceof editorDocument.ownerWindow.HTMLElement &&
+            target instanceof app.ownerWindow.HTMLElement &&
             target.matches(":active")
           ) {
             // the focus escaped because a button outside is being pressed
             // (e.g. a top pick) — stealing focus mid-press makes the browser
             // drop the button's activation (`:active` styling), so wait for
             // the release
-            editorDocument.ownerWindow.addEventListener(
-              "pointerup",
-              focusPickerContent,
-              {
-                once: true,
-              },
-            );
+            app.ownerWindow.addEventListener("pointerup", focusPickerContent, {
+              once: true,
+            });
           } else {
             focusPickerContent();
           }
@@ -189,8 +181,8 @@ const ColorPickerPopupContent = ({
 
         // Refocus text editor when popover closes if we were editing text
         if (appState.editingTextElement) {
-          editorDocument.ownerWindow.setTimeout(() => {
-            const textEditor = editorDocument.ownerDocument.querySelector(
+          app.ownerWindow.setTimeout(() => {
+            const textEditor = app.ownerDocument.querySelector(
               ".excalidraw-wysiwyg",
             ) as HTMLTextAreaElement;
             if (textEditor) {
@@ -211,17 +203,14 @@ const ColorPickerPopupContent = ({
           onChange={(changedColor) => {
             // Save caret position before color change if editing text
             const savedSelection = appState.editingTextElement
-              ? saveCaretPosition(editorDocument.ownerDocument)
+              ? saveCaretPosition(app.ownerDocument)
               : null;
 
             onChange(changedColor);
 
             // Restore caret position after color change if editing text
             if (appState.editingTextElement && savedSelection) {
-              restoreCaretPosition(
-                savedSelection,
-                editorDocument.ownerDocument,
-              );
+              restoreCaretPosition(savedSelection, app.ownerDocument);
             }
           }}
           onEyeDropperToggle={(force) => {
@@ -292,7 +281,7 @@ const ColorPickerTrigger = ({
   onToggle: () => void;
   editingTextElement?: boolean;
 }) => {
-  const editorDocument = useEditorDocument();
+  const app = useApp();
   const stylesPanelMode = useStylesPanelMode();
   const isCompactMode = stylesPanelMode !== "full";
   const isMobileMode = stylesPanelMode === "mobile";
@@ -307,7 +296,7 @@ const ColorPickerTrigger = ({
 
     // If editing text, temporarily disable the wysiwyg blur event
     if (editingTextElement) {
-      temporarilyDisableTextEditorBlur(editorDocument.ownerDocument);
+      temporarilyDisableTextEditorBlur(app.ownerDocument);
     }
 
     onToggle();
