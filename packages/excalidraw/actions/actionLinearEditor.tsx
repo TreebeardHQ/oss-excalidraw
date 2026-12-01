@@ -3,7 +3,7 @@ import {
   isLinearElement,
   isLineElement,
 } from "@excalidraw/element";
-import { arrayToMap, invariant } from "@excalidraw/common";
+import { arrayToMap, DEFAULT_CATEGORIES, invariant } from "@excalidraw/common";
 
 import {
   toggleLinePolygonState,
@@ -14,8 +14,6 @@ import type {
   ExcalidrawLinearElement,
   ExcalidrawLineElement,
 } from "@excalidraw/element/types";
-
-import { DEFAULT_CATEGORIES } from "../components/CommandPalette/CommandPalette";
 
 import { polygonIcon } from "../components/icons";
 

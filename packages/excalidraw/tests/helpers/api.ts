@@ -52,7 +52,7 @@ import type {
 
 import type { Mutable } from "@excalidraw/common/utility-types";
 
-import { selectGroupsForSelectedElements } from "../../components/App.selection";
+import { selectGroupsForSelectedElements } from "../../scene/selection";
 
 import { getMimeType } from "../../data/blob";
 import { createTestHook } from "../../components/App";

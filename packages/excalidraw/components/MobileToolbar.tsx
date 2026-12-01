@@ -11,6 +11,8 @@ import "../ui/ToolIcon.scss";
 
 import DropdownMenu from "../ui/dropdownMenu/DropdownMenu";
 
+import { TOOLS } from "../tools";
+
 import { ToolPopover } from "./ToolPopover";
 import {
   EraserToolButton,
@@ -22,7 +24,6 @@ import {
   isToolButtonDisabled,
   SelectionToolPopover,
   TextToolButton,
-  TOOLS,
 } from "./Tools";
 
 import {

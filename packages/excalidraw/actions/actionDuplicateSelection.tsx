@@ -14,7 +14,7 @@ import { CaptureUpdateAction } from "@excalidraw/element";
 
 import { DuplicateIcon } from "../components/icons";
 
-import { getSelectionStateForElements } from "../components/App.selection";
+import { getSelectionStateForElements } from "../scene/selection";
 
 import { register } from "./register";
 

@@ -343,6 +343,10 @@ import {
   Hyperlink,
 } from "../components/hyperlink/Hyperlink";
 
+import {
+  convertElementTypePopupAtom,
+  getConversionTypeFromElements,
+} from "../convertElementType";
 import { editorJotaiStore, type WritableAtom } from "../editor-jotai";
 import { ImageSceneDataError } from "../errors";
 import {
@@ -379,9 +383,15 @@ import { hideTooltip } from "../ui/Tooltip";
 
 import { UIEnvironmentContext } from "../ui/UIEnvironment";
 
+import {
+  AppSelection,
+  getSelectionStateForElements,
+  selectGroupsForSelectedElements,
+} from "../scene/selection";
+
+import { TOGGLE_TOOLS } from "../tools";
+
 import ConvertElementTypePopup, {
-  getConversionTypeFromElements,
-  convertElementTypePopupAtom,
   convertElementTypes,
 } from "./ConvertElementTypePopup";
 
@@ -401,11 +411,6 @@ import { AppModifiers } from "./App.modifiers";
 import { AppPan } from "./App.pan";
 import { AppViewport, RIGHT_SIDEBAR_WIDTH } from "./App.viewport";
 import { AppWheel } from "./App.wheel";
-import {
-  AppSelection,
-  getSelectionStateForElements,
-  selectGroupsForSelectedElements,
-} from "./App.selection";
 import { AppSelectionTool } from "./App.selectionTool";
 import { AppWrap } from "./App.wrap";
 import BraveMeasureTextError from "./BraveMeasureTextError";
@@ -427,7 +432,7 @@ import { CursorHint, CursorHints } from "./CursorHint";
 import { MagicIcon, copyIcon, fullscreenIcon } from "./icons";
 import { AppStateObserver, type OnStateChange } from "./AppStateObserver";
 
-import { findShapeByKey, TOGGLE_TOOLS } from "./Tools";
+import { findShapeByKey } from "./Tools";
 
 import UnlockPopup from "./UnlockPopup";
 

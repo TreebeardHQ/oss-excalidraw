@@ -8,9 +8,9 @@ import { KEYS, isWritableElement, updateActiveTool } from "@excalidraw/common";
 
 import type { GroupId } from "@excalidraw/element/types";
 
-import { TOGGLE_TOOLS } from "../components/Tools";
+import { TOGGLE_TOOLS } from "../tools";
 
-import { selectGroupsForSelectedElements } from "../components/App.selection";
+import { selectGroupsForSelectedElements } from "../scene/selection";
 
 import { register } from "./register";
 

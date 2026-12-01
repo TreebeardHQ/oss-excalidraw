@@ -734,6 +734,16 @@ export const DEFAULT_FILENAME = "Untitled";
 
 export const STATS_PANELS = { generalStats: 1, elementProperties: 2 } as const;
 
+export const DEFAULT_CATEGORIES = {
+  app: "App",
+  export: "Export",
+  tools: "Tools",
+  editor: "Editor",
+  elements: "Elements",
+  links: "Links",
+  library: "Library",
+};
+
 export const MIN_WIDTH_OR_HEIGHT = 1;
 
 export const ARROW_TYPE: { [T in AppState["currentItemArrowType"]]: T } = {

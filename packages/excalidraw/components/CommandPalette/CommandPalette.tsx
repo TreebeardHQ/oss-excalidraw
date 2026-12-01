@@ -3,6 +3,7 @@ import fuzzy from "fuzzy";
 import { useEffect, useRef, useMemo, useState } from "react";
 
 import {
+  DEFAULT_CATEGORIES,
   DEFAULT_SIDEBAR,
   EVENT,
   KEYS,
@@ -44,7 +45,8 @@ import {
   historyCommandIcon,
 } from "../icons";
 
-import { TOOLS, getToolLetter } from "../Tools";
+import { getToolLetter } from "../Tools";
+import { TOOLS } from "../../tools";
 import {
   canChangeBackgroundColor,
   canChangeStrokeColor,
@@ -71,7 +73,7 @@ import * as defaultItems from "./defaultCommandPaletteItems";
 import "./CommandPalette.scss";
 
 import type { CommandPaletteItem } from "./types";
-import type { ToolbarToolType } from "../Tools";
+import type { ToolbarToolType } from "../../tools";
 import type { AppProps, AppState, LibraryItem, UIAppState } from "../../types";
 import type { ShortcutName } from "../../actions/shortcuts";
 import type { ActionName, BuiltinActionName } from "../../actions/types";
@@ -105,16 +107,6 @@ const SELECTION_COMMANDS = new Set<BuiltinActionName>([
   "increaseFontSize",
   "decreaseFontSize",
 ]);
-
-export const DEFAULT_CATEGORIES = {
-  app: "App",
-  export: "Export",
-  tools: "Tools",
-  editor: "Editor",
-  elements: "Elements",
-  links: "Links",
-  library: "Library",
-};
 
 const getCategoryOrder = (category: string) => {
   switch (category) {

@@ -78,7 +78,7 @@ import {
 
 import { snapDraggedElements, snapResizingElements } from "../snapping";
 
-import { selectGroupsForSelectedElements } from "./App.selection";
+import { selectGroupsForSelectedElements } from "../scene/selection";
 
 import type React from "react";
 import type { PointerDownState } from "../types";

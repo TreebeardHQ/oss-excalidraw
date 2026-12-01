@@ -10,7 +10,7 @@ import {
 } from "@excalidraw/element";
 import { pointFrom, pointRotateRads, type LocalPoint } from "@excalidraw/math";
 
-import { TOOLS } from "../components/Tools";
+import { TOOLS } from "../tools";
 
 import { Excalidraw } from "../index";
 import * as InteractiveCanvas from "../renderer/interactiveScene";

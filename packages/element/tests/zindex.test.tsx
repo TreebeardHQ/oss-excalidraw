@@ -18,7 +18,7 @@ import {
   unmountComponent,
 } from "@excalidraw/excalidraw/tests/test-utils";
 
-import { selectGroupsForSelectedElements } from "@excalidraw/excalidraw/components/App.selection";
+import { selectGroupsForSelectedElements } from "@excalidraw/excalidraw/scene/selection";
 
 import type { AppState } from "@excalidraw/excalidraw/types";
 
