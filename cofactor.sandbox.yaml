@@ -15,12 +15,11 @@ ports:
 
 params: {}
 
-env:
-  VITE_APP_DISABLE_SENTRY: "true"
+env: {}
 
 services:
   web:
-    run: exec pnpm exec http-server excalidraw-app/build -a 0.0.0.0 -p 3000
+    run: exec pnpm exec http-server excalidraw-app/build -p 3000
     health: { http: 3000, path: / }
     after_build: true
 
